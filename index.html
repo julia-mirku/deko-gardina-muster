@@ -21,7 +21,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body{background-color:#F6F1E8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .27 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),repeating-linear-gradient(0deg,rgba(140,110,88,.09) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(140,110,88,.08) 0 1px,transparent 1px 4px);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -89,7 +89,6 @@ nav.main a:hover::after{transform:scaleX(1)}
 
 
 /* Kreislauf */
-.flow{background:linear-gradient(180deg,var(--paper),var(--linen))}
 .flow-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;position:relative}
 .stitch{position:absolute;left:8%;right:8%;top:34px;border-top:2px dashed var(--brass);transform:scaleX(0);transform-origin:left;transition:transform 1.6s ease}
 .flow.seen .stitch{transform:scaleX(1)}
@@ -123,7 +122,6 @@ nav.main a:hover::after{transform:scaleX(1)}
 .card:hover svg .fold{transform:translateY(-3px)}
 
 /* Finder */
-.finder{background:var(--linen)}
 .finder-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start;margin-top:44px}
 .q{margin-bottom:30px}
 .q h3{font-family:var(--sans);font-size:15px;font-weight:700;margin-bottom:14px}
@@ -163,10 +161,27 @@ nav.main a:hover::after{transform:scaleX(1)}
 .proj-cta p{font-family:var(--serif);font-size:24px}
 
 /* Stoffe */
-.fabrics{background:linear-gradient(180deg,var(--linen),var(--paper))}
-#montage{background:linear-gradient(180deg,var(--paper),var(--linen))}
-#projekte{background:linear-gradient(180deg,var(--linen),var(--paper))}
-#kontakt{background:linear-gradient(180deg,var(--paper),var(--linen))}
+/* Stoffe: Block nimmt den Stoff an, auf den man zeigt */
+.fabrics{position:relative;isolation:isolate}
+.fab-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fab-bg i{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+.fab-bg i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.11) 0,rgba(255,255,255,.13) 64px,rgba(0,0,0,.05) 118px,rgba(255,255,255,.07) 160px,rgba(0,0,0,.11) 214px)}
+.f-leinen{background:repeating-linear-gradient(0deg,rgba(120,98,70,.2) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(120,98,70,.18) 0 1px,transparent 1px 3px),#D9CBB4}
+.f-voile{background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 26px,rgba(255,255,255,.35) 26px 44px,rgba(255,255,255,.6) 44px 70px),#E2E7E2}
+.f-voile::after{opacity:.45}
+.f-samt{background:radial-gradient(90% 70% at 25% 15%,#4F6574,#24333E 55%,#17212A)}
+.f-samt::after{background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0,rgba(255,255,255,.12) 70px,rgba(0,0,0,.12) 125px,rgba(255,255,255,.06) 165px,rgba(0,0,0,.28) 220px)!important}
+.f-baumwolle{background:repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 5px),#ECE5D8}
+.f-blackout{background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px),#3E3B38}
+.f-outdoor{background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),#F2EEE6}
+.fabrics[data-f=leinen] .f-leinen,.fabrics[data-f=voile] .f-voile,.fabrics[data-f=samt] .f-samt,.fabrics[data-f=baumwolle] .f-baumwolle,.fabrics[data-f=blackout] .f-blackout,.fabrics[data-f=outdoor] .f-outdoor{opacity:.72}
+.fabrics.full .fab-bg i{transition:opacity .45s ease}
+.fabrics.full[data-f=leinen] .f-leinen,.fabrics.full[data-f=voile] .f-voile,.fabrics.full[data-f=samt] .f-samt,.fabrics.full[data-f=baumwolle] .f-baumwolle,.fabrics.full[data-f=blackout] .f-blackout,.fabrics.full[data-f=outdoor] .f-outdoor{opacity:1}
+.fabrics h2,.fabrics .lead,.fabrics .kick{transition:color .45s}
+.fabrics.dk h2,.fabrics.dk .lead{color:#F3EEE6}
+.fabrics.dk .kick{color:#D8B97F}
+.fabrics .sw{transition:transform .3s,box-shadow .3s,border-color .3s,background-color .45s}
+.fabrics.act .sw{background:rgba(251,248,243,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .sw-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:44px}
 .sw{position:relative;text-align:left;border-radius:var(--r);background:var(--paper);border:1.5px solid var(--line);padding:0 0 16px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
 .sw:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 18px 34px rgba(34,48,58,.12)}
@@ -295,7 +310,7 @@ footer .flangs button:hover,footer .flangs button.on{color:#fff}
   nav.main{padding:8px 16px 20px}
   .top .call{display:none}
   .langs button{padding:6px 5px}
-  .hero{min-height:auto;max-height:none;flex-direction:column;align-items:stretch;background:var(--paper)}
+  .hero{min-height:auto;max-height:none;flex-direction:column;align-items:stretch;background:transparent}
   .hero>img{position:relative;height:56svh;min-height:320px}
   .drape{height:56svh;min-height:320px;bottom:auto}
   .hero .wrap{padding:0 16px;margin-top:-56px}
@@ -409,6 +424,7 @@ footer .flangs button:hover,footer .flangs button.on{color:#fff}
 </section>
 
 <section class="fabrics" id="stoffe">
+  <div class="fab-bg" aria-hidden="true"><i class="f-leinen"></i><i class="f-voile"></i><i class="f-samt"></i><i class="f-baumwolle"></i><i class="f-blackout"></i><i class="f-outdoor"></i></div>
   <div class="wrap">
     <div class="kick" data-t="k5">Olena bringt Muster mit</div>
     <h2 data-t="st_h">Stoff wählt man bei Ihrem Licht, nicht im Katalog.</h2>
@@ -760,8 +776,18 @@ document.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{
   const s=b.dataset.s,i=chosen.indexOf(s);
   if(i>-1){chosen.splice(i,1);b.classList.remove('on')}
   else{ if(chosen.length>=3){const old=chosen.shift();document.querySelector('.sw[data-s="'+old+'"]').classList.remove('on')} chosen.push(s);b.classList.add('on')}
-  renderKit();
+  renderKit(); showF(s,b.classList.contains('on'));
 }));
+const fsec=document.getElementById('stoffe'),fgrid=document.getElementById('swatches');
+function showF(s,full){
+  fsec.dataset.f=s||''; fsec.classList.toggle('act',!!s); fsec.classList.toggle('full',!!(s&&full));
+  fsec.classList.toggle('dk',s==='samt'||s==='blackout');
+}
+fgrid.addEventListener('pointerover',e=>{const b=e.target.closest('.sw'); if(b&&e.pointerType==='mouse')showF(b.dataset.s,b.classList.contains('on'))});
+fgrid.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')showF('')});
+fgrid.addEventListener('focusin',e=>{const b=e.target.closest('.sw'); if(b)showF(b.dataset.s,b.classList.contains('on'))});
+fgrid.addEventListener('focusout',e=>{if(!fgrid.contains(e.relatedTarget)&&!fgrid.matches(':hover'))showF('')});
+document.addEventListener('click',e=>{if(fsec.classList.contains('act')&&!e.target.closest('#swatches'))showF('')});
 document.getElementById('kitBtn').addEventListener('click',()=>{
   if(!chosen.length)return; const m=document.getElementById('fm');
   const txt=SAMPLES[lang]+document.getElementById('kitNames').textContent;

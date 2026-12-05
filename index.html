@@ -277,6 +277,8 @@ a.row:hover{color:var(--brass-d)}
 .mpulse{transform-box:fill-box;transform-origin:center;animation:mpulse 2.6s ease-out infinite}
 @keyframes mpulse{0%{transform:scale(.6);opacity:.35}100%{transform:scale(1.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.mpulse{animation:none}}
+.mapcopy{position:absolute;left:8px;bottom:6px;font-size:10px;color:var(--mute);text-decoration:none;background:rgba(251,248,243,.8);padding:1px 5px;border-radius:3px}
+.mapcopy:hover{color:var(--ink)}
 .maplink{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(251,248,243,.95);border:1px solid var(--line);border-radius:30px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;transition:background .2s,color .2s,border-color .2s}
 .maplink:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .maplink svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}
@@ -583,7 +585,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 <text x="-138" y="-20" font-family="Playfair Display,Georgia,serif" font-size="15" fill="#22303A">Deko Gardina</text>
 <text x="-138" y="-4" font-family="Manrope,system-ui,sans-serif" font-size="11" fill="#3A4955">Schorenstrasse 13</text></g>
 </g>
-</svg><a class="maplink" href="https://maps.google.com/?q=Schorenstrasse+13,+8603+Schwerzenbach" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-t="mapb">In Google Maps öffnen</span></a></div>
+</svg><a class="mapcopy" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><a class="maplink" href="https://maps.google.com/?q=Schorenstrasse+13,+8603+Schwerzenbach" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-t="mapb">In Google Maps öffnen</span></a></div>
       </div>
     </div>
   </div>

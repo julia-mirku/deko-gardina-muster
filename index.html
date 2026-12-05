@@ -26,7 +26,10 @@ img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+p,li,.info span{text-wrap:pretty}
+.sw small,.tool span,.mount-list li{text-wrap:balance}
+.chip,.btn,label,.kick,.tags span,.sw b,.tool b,.maplink,nav.main a,.rk,.info b{white-space:nowrap}
 h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:18px}
 h3{font-size:24px}
 .kick{font-size:14px;font-weight:600;color:var(--brass-d);margin-bottom:14px;display:flex;align-items:center;gap:12px}
@@ -86,6 +89,8 @@ nav.main a:hover::after{transform:scaleX(1)}
 .open .drape.l{transform:translateX(-101%)}
 .open .drape.r{transform:translateX(101%)}
 @media (prefers-reduced-motion:reduce){.drape{display:none!important}}
+@media (min-width:981px){html[lang=ru] .hero-card{max-width:700px}}
+@media (min-width:981px) and (min-height:761px){html[lang=ru] .hero h1{font-size:46px}}
 
 
 /* Kreislauf */
@@ -111,9 +116,11 @@ nav.main a:hover::after{transform:scaleX(1)}
 .flow-note{margin-top:38px;font-family:var(--serif);font-size:22px;font-style:italic;color:var(--taupe);text-align:center}
 
 /* Angebot */
-.offer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px 24px;transition:transform .3s,box-shadow .3s,border-color .3s;cursor:default}
-.card svg{width:84px;height:84px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px;transition:stroke .3s,transform .4s}
+.offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:48px}
+.card{display:grid;grid-template-columns:84px 1fr;grid-template-rows:auto 1fr;column-gap:24px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;transition:transform .3s,box-shadow .3s,border-color .3s;cursor:default}
+.card svg{width:84px;height:84px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;grid-row:1/3;transition:stroke .3s,transform .4s}
+.card h3{margin-top:6px}
+@media (min-width:641px){.card h3{white-space:nowrap}}
 .card h3{font-size:21px;margin-bottom:8px}
 .card p{font-size:15px;color:var(--ink2)}
 .card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(34,48,58,.1);border-color:var(--brass)}
@@ -129,7 +136,7 @@ nav.main a:hover::after{transform:scaleX(1)}
 .qs .chips{flex:1 1 auto;grid-auto-rows:1fr}
 .q{margin-bottom:30px}
 .q h3{font-family:var(--sans);font-size:15px;font-weight:700;margin-bottom:14px}
-.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 #wishes{grid-template-columns:repeat(2,1fr)}
 .chip{padding:12px 14px;text-align:center;line-height:1.3;border:1.5px solid var(--line);background:var(--paper);border-radius:40px;font-size:15px;font-weight:500;transition:border-color .2s,background .2s,color .2s,transform .2s}
 .chip:hover{border-color:var(--brass);transform:translateY(-2px)}
@@ -192,7 +199,7 @@ nav.main a:hover::after{transform:scaleX(1)}
 .fabrics.dk .kick{color:#D8B97F}
 .fabrics .sw{transition:transform .3s,box-shadow .3s,border-color .3s,background-color .45s}
 .fabrics.act .sw{background:rgba(251,248,243,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.sw-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:44px}
+.sw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
 .sw{position:relative;text-align:left;border-radius:var(--r);background:var(--paper);border:1.5px solid var(--line);padding:0 0 16px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
 .sw:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 18px 34px rgba(34,48,58,.12)}
 .sw.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
@@ -213,6 +220,7 @@ nav.main a:hover::after{transform:scaleX(1)}
 .t-outdoor{background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),#F7F4EE}
 .kit{margin-top:32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:rgba(251,248,243,.94);color:var(--ink2);border:1.5px solid var(--brass);border-radius:var(--r);padding:22px 28px}
 .kit .cnt{font-size:17px}
+.kit .nw{white-space:nowrap}
 .kit .cnt b{font-family:var(--serif);font-size:28px;color:var(--ink);margin:0 4px}
 .kit .names{color:var(--brass-d);font-weight:600;margin-left:8px}
 .kit .btn{background:var(--brass);color:#fff}
@@ -247,6 +255,7 @@ nav.main a:hover::after{transform:scaleX(1)}
 
 /* Kontakt */
 .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;margin-top:40px;align-items:stretch}
+.contact-grid>*,.finder-grid>*,.mount-grid>*,.proj-grid>*{min-width:0}
 .cside{display:flex;flex-direction:column}
 form{grid-template-rows:auto auto 1fr auto}
 .msgbox{display:flex;flex-direction:column}
@@ -303,7 +312,6 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 @media (max-width:1180px){
   nav.main{gap:16px} nav.main a{font-size:14px}
   .top .call span{display:none}
-  .offer-grid{grid-template-columns:repeat(2,1fr)}
   .sw-grid{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:980px){
@@ -340,13 +348,18 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
   .hero p{font-size:16px}
   .hero .btn{flex:1;justify-content:center}
   .hero-tag{display:none}
-  html[lang=ru] .hero h1{font-size:28px}
+  html[lang=ru] .hero h1{font-size:26px}
   .offer-grid{grid-template-columns:1fr}
   .card{display:grid;grid-template-columns:64px 1fr;gap:0 16px;align-items:start}
   .card svg{width:64px;height:64px;grid-row:span 2;margin:0}
-  .sw-grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .sw .tex{height:110px}
-  .chips{grid-template-columns:repeat(2,1fr)}
+  .sw-grid{grid-template-columns:1fr;gap:12px}
+  .sw{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto 1fr auto;padding:0}
+  .sw .tex{grid-row:1/4;height:auto;min-height:104px}
+  .sw b{padding:12px 14px 2px}
+  .sw small{min-height:0}
+  .sw .meter{padding:6px 14px 12px}
+  .sw:hover{transform:translateY(-3px)}
+  .chips{grid-template-columns:1fr}
   .chip{font-size:14px;padding:12px 8px}
   .result{padding:26px 20px}
   .result h3{font-size:24px}
@@ -459,7 +472,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
       <button class="sw" data-s="outdoor"><div class="tex t-outdoor"><span class="tick">✓</span></div><b data-t="sw6">Outdoor-Stoff</b><small data-t="sw6p">Für draussen gemacht: Sonne, Wind und Wetter.</small><div class="meter"><em data-t="li">Licht</em><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div></button>
     </div>
     <div class="kit">
-      <div class="cnt"><span data-t="kit1">Ihr Musterkoffer:</span> <b id="kitN">0</b> <span data-t="kit2">von 3</span><span class="names" id="kitNames"></span></div>
+      <div class="cnt"><span data-t="kit1">Ihr Musterkoffer:</span> <span class="nw"><b id="kitN">0</b> <span data-t="kit2">von 3</span></span><span class="names" id="kitNames"></span></div>
       <a class="btn" href="#kontakt" id="kitBtn" data-t="kitb">Muster-Besuch anfragen</a>
     </div>
   </div>
@@ -554,7 +567,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
         <div class="info">
           <a class="row" href="tel:+41766981098"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><div><b>076 698 10 98</b><span data-t="i1">Anrufen</span></div></a>
           <a class="row" href="mailto:info@deko-gardina.ch"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg><div><b>info@deko-gardina.ch</b><span data-t="i2">E-Mail schreiben</span></div></a>
-          <a class="row" href="https://maps.google.com/?q=Schorenstrasse+13,+8603+Schwerzenbach" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b>Deko Gardina GmbH</b><span>Schorenstrasse 13, 8603&nbsp;Schwerzenbach</span></div></a>
+          <a class="row" href="https://maps.google.com/?q=Schorenstrasse+13,+8603+Schwerzenbach" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b>Deko Gardina GmbH</b><span>Schorenstrasse&nbsp;13, 8603&nbsp;Schwerzenbach</span></div></a>
           <p class="offerte" data-t="i3">Sie erhalten eine klare Offerte – ohne versteckte Kosten.</p>
         </div>
         <div class="map" id="map"><svg class="mapsvg" viewBox="70 30 460 200" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="mapT"><title id="mapT">Deko Gardina GmbH, Schorenstrasse 13, 8603 Schwerzenbach</title>
@@ -595,12 +608,12 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 <footer>
   <div class="wrap">
     <img src="img/logo.png" alt="Deko Gardina" width="344" height="216">
-    <span>© 2026 Deko Gardina GmbH · Schorenstrasse 13, 8603&nbsp;Schwerzenbach</span>
+    <span>© 2026 Deko Gardina GmbH · Schorenstrasse&nbsp;13, 8603&nbsp;Schwerzenbach</span>
     <span class="flegal"><a href="#impressum" data-t="lg1">Impressum</a> · <a href="#datenschutz" data-t="lg2">Datenschutz</a></span>
     <span class="flangs" id="flangs"><button data-l="de">Deutsch</button><button data-l="en">English</button><button data-l="ru">Русский</button></span>
   </div>
   <div class="wrap legal">
-    <div id="impressum"><h3 data-t="lg1">Impressum</h3><p>Deko Gardina GmbH · Schorenstrasse 13, 8603&nbsp;Schwerzenbach · <a href="tel:+41766981098">076 698 10 98</a> · <a href="mailto:info@deko-gardina.ch">info@deko-gardina.ch</a></p></div>
+    <div id="impressum"><h3 data-t="lg1">Impressum</h3><p>Deko Gardina GmbH · Schorenstrasse&nbsp;13, 8603&nbsp;Schwerzenbach · <a href="tel:+41766981098">076 698 10 98</a> · <a href="mailto:info@deko-gardina.ch">info@deko-gardina.ch</a></p></div>
     <div id="datenschutz"><h3 data-t="lg2">Datenschutz</h3><p data-t="ds_p">Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten. Wir geben sie nicht weiter. Die Karte ist eine eigene Zeichnung; Google Maps öffnet sich erst nach Ihrem Klick.</p></div>
   </div>
 </footer>
@@ -736,8 +749,22 @@ function setLang(l){
   document.querySelectorAll('[data-tp]').forEach(e=>{const k=e.dataset.tp;e.placeholder=lang==="de"?DEP[k]:T[lang][k]});
   document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   const u=new URL(location.href); if(lang==="de")u.searchParams.delete('lang'); else u.searchParams.set('lang',lang); history.replaceState(null,'',u);
-  renderResult(false); renderKit(); fitResult();
+  renderResult(false); renderKit(); glueAll(); fitResult();
 }
+/* keine einzelnen Wörter am Zeilenende/-anfang */
+const GLUE='h1,h2,h3,p,li,small,.tool span,.info span,.offn,.thx span,.hero-tag,.draft span,.flegal a';
+function glue(el){
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;
+  while(n=w.nextNode()){let t=n.textContent;
+    t=t.replace(/(^|[\s («„"])([^\s ]{1,3})\s(?=\S)/g,'$1$2 ').replace(/(^|[\s («„"])([^\s ]{1,3})\s(?=\S)/g,'$1$2 ');
+    t=t.replace(/\s([–—])/g,' $1');
+    if(el.tagName==='H1')t=t.replace(/([–—])[ \t\n\r]/g,'$1 ');
+    if(t!==n.textContent)n.textContent=t; if(/[ \t\n\r]/.test(t.trim()))last=n}
+  const words=el.textContent.trim().split(/[\s\u00a0]+/);
+  if(words.length<=6&&words[0].length<=7){const f=document.createTreeWalker(el,NodeFilter.SHOW_TEXT).nextNode();if(f)f.textContent=f.textContent.replace(/^(\s*\S+)[ \t\n\r]/,'$1\u00a0')}
+  if(last){const t=last.textContent.replace(/[ \t\n\r]+$/,'');const i=t.search(/[ \t\n\r](?=[^ \t\n\r]*$)/);if(i>-1&&t.slice(i+1).trim().length<=18&&!/\u00a0/.test(t.slice(i+1)))last.textContent=t.slice(0,i)+' '+t.slice(i+1)}
+}
+function glueAll(root){(root||document).querySelectorAll(GLUE).forEach(glue);document.querySelectorAll('.hero h1 em').forEach(e=>{e.textContent=e.textContent.replace(/([^,\s]) /g,'$1\u00a0')})}
 function fitResult(){
   const el=document.getElementById('result'); if(!el)return;
   const r0=room,w0=wish; el.style.minHeight='';
@@ -756,6 +783,7 @@ function renderResult(anim){
   document.getElementById('rWhy').textContent=room==="outdoor"?d.outWhy:d.why[wish];
   document.getElementById('rTip').innerHTML=d.tip[room];
   document.getElementById('rIcon').innerHTML=document.getElementById(ICON[key]).innerHTML;
+  glue(document.getElementById('rWhy'));glue(document.getElementById('rTip'));
   if(anim){const r=document.getElementById('result');r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash')}
 }
 function pick(groupId,attr,setter){

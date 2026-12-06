@@ -1013,5 +1013,46 @@ const hero=document.querySelector('.hero');
 const img=hero.querySelector('img'); const go=()=>hero.classList.add('open');
 img.complete?setTimeout(go,120):img.addEventListener('load',go); setTimeout(go,800);
 </script>
+<style id="karte-bild-a">/* 06.12 Юля: «у картины можно сделать красивую картиночку… На Наоми дерма, Цюрих или Лиммат. Очень хорошо смотрится.» Переключатель Карта | A, только github.io */
+.map .mva{position:absolute;inset:0;display:none;background:#EFE6DA}
+.map[data-v="a"] .mva{display:block}
+.map[data-v="a"] .mapsvg,.map[data-v="a"] .mapcopy,.map[data-v="a"] .maplink{display:none}
+.mva img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.map[data-v="a"]:hover .mva img{transform:scale(1.03)}}
+.mva-ki{position:absolute;left:12px;top:12px;font-size:11.5px;line-height:1.4;color:var(--ink2);background:rgba(255,253,249,.82);border-radius:99px;padding:3px 10px}
+.mva-card{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:16px;background:rgba(255,253,249,.95);border-radius:var(--r);padding:10px 10px 10px 16px;box-shadow:0 14px 30px -14px rgba(34,48,58,.45)}
+.mva-card b{display:block;font:500 17px/1.2 var(--serif);color:var(--ink)}
+.mva-card small{display:block;font-size:13px;line-height:1.35;color:var(--ink2);margin-top:2px}
+.mva-route{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .25s}
+.mva-route:hover{background:var(--pop)}
+.map-sw{position:fixed;right:16px;top:118px;z-index:55;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:99px;background:rgba(255,253,249,.96);border:1px solid var(--line);box-shadow:0 12px 30px -18px rgba(34,48,58,.55);font:500 13px/1 var(--sans);color:var(--ink2)}
+.map-sw span{margin-right:4px}
+.map-sw button{border:1px solid transparent;background:transparent;border-radius:99px;padding:8px 13px;min-height:36px;cursor:pointer;font:inherit;color:var(--ink2);transition:background .25s,border-color .25s}
+.map-sw button:hover{background:rgba(220,216,208,.6)}
+.map-sw button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:600px){
+ .map-sw{right:10px;font-size:12.5px}.map-sw button{padding:7px 11px}
+ .mva-ki{font-size:11px;left:10px;top:10px}
+ .mva-card{left:10px;right:10px;bottom:10px;justify-content:space-between;padding:8px 8px 8px 14px;gap:10px}
+ .mva-card b{font-size:16px}
+ .mva-card small{font-size:12.5px}
+ .mva-card .mva-dot{display:none}.mva-card .mva-ort{display:block}
+}
+</style>
+<div class="map-sw" id="mapSw" role="group" aria-label="Карта"><span>Блок:</span><button type="button" data-v="now" aria-pressed="true">Карта</button><button type="button" data-v="a" aria-pressed="false">A</button></div>
+<script>(function(){
+var M=document.getElementById('map'),w=document.getElementById('mapSw'),h=document.querySelector('header.top');
+var KI={de:"Stimmungsbild, mit KI erstellt.",en:"Mood image, created with AI.",ru:"Атмосферное фото, создано ИИ.",uk:"Атмосферне фото, створене ШІ."};
+var A=document.createElement('div');A.className='mva';
+A.innerHTML='<img src="img/karte_a_ki.jpg" alt="" loading="lazy"><span class="mva-ki"></span><div class="mva-card"><div><b>Deko Gardina GmbH</b><small>Schorenstrasse&nbsp;13<span class="mva-dot"> · </span><span class="mva-ort">8603&nbsp;Schwerzenbach</span></small></div><a class="mva-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Deko+Gardina+GmbH,+Schorenstrasse+13,+8603+Schwerzenbach" target="_blank" rel="noopener">Route ↗</a></div>';
+M.appendChild(A);
+function tx(){var l=(document.documentElement.lang||'de').slice(0,2);A.querySelector('.mva-ki').textContent=KI[l]||KI.de}
+tx();new MutationObserver(tx).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+function set(v,go){if(v==='now')M.removeAttribute('data-v');else M.dataset.v=v;w.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===v?'true':'false')});
+ if(go){var r=M.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)M.scrollIntoView({block:'center'})}}
+set(/[?&]karte=a/.test(location.search)?'a':'now');
+w.addEventListener('click',function(e){var x=e.target.closest('button');if(x)set(x.dataset.v,true)});
+function pos(){if(h)w.style.top=(Math.max(0,h.getBoundingClientRect().bottom)+10)+'px'}
+pos();addEventListener('scroll',pos,{passive:true});addEventListener('resize',pos);setInterval(pos,400)})();</script>
 </body>
 </html>

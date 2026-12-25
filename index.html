@@ -659,7 +659,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
           <a class="row" href="https://www.google.com/maps/search/?api=1&amp;query=Deko+Gardina+GmbH,+Schorenstrasse+13,+8603+Schwerzenbach" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b>Deko Gardina GmbH</b><span>Schorenstrasse&nbsp;13, 8603&nbsp;Schwerzenbach</span></div></a>
           <p class="offerte" data-t="i3">Sie erhalten eine klare Offerte&nbsp;– ohne versteckte Kosten.</p>
         </div>
-        <div class="map" id="map"><div class="mva"><img src="img/karte_a_ki.jpg" alt="" loading="lazy"><div class="mva-card"><div><!-- fix3-07-12: nur Strasse und Hausnummer (Julia) --><small>Schorenstrasse&nbsp;13</small></div><a class="mva-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Deko+Gardina+GmbH,+Schorenstrasse+13,+8603+Schwerzenbach" target="_blank" rel="noopener">Route ↗</a></div></div></div>
+        <div class="map" id="map"><div class="mva"><img src="img/karte_a_ki.jpg" alt="" loading="lazy"><div class="mva-card"><div><small>Schorenstrasse&nbsp;13</small></div><a class="mva-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Deko+Gardina+GmbH,+Schorenstrasse+13,+8603+Schwerzenbach" target="_blank" rel="noopener">Route ↗</a></div></div></div>
       </div>
     </div>
   </div>
@@ -1017,7 +1017,7 @@ const hero=document.querySelector('.hero');
 const img=hero.querySelector('img'); const go=()=>hero.classList.add('open');
 img.complete?setTimeout(go,120):img.addEventListener('load',go); setTimeout(go,800);
 </script>
-<style id="karte-bild-a">/* 06.12 Юля выбрала A: «Для адреса вот эту вот фоточку подставить, мне кажется, все хорошо.» Подпись про ИИ не нужна */
+<style id="karte-bild-a">
 .map .mva{position:absolute;inset:0;background:#EFE6DA}
 .mva img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 @media (hover:hover){.map:hover .mva img{transform:scale(1.03)}}
@@ -1137,7 +1137,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <style id="footer-uzhe-22-12">
-/* 22.12 Юля: «подвалы … в 1 строчку или на 1-2 строчку меньше и уже» – nur Fusszeile */
+
 footer{padding:6px 0}
 footer .jrc{padding:0}
 @media (min-width:1280px){
@@ -1153,7 +1153,7 @@ footer .jrc{padding:0}
 }
 </style>
 <style id="punkte5-22-12">
-/* 22.12 Holly, 5 Punkte (Kopie, nicht live): 1 «Für wen?» als Zeile, 3 Schritte ohne harte Umbrüche, 4 hnote ohne «·» am Zeilenanfang, 5 Bildzeile einzeilig */
+
 .who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 0;margin-top:26px}
 .who b{padding-right:10px}
 .who span,.who span:hover,.who span:active{display:inline;padding:0;border:0;background:none;box-shadow:none;transform:none;border-radius:0;font-size:15px;font-weight:500;color:var(--ink2);text-align:left}
@@ -1306,7 +1306,7 @@ footer .grev,footer .fkurz{display:none}
 </style>
 <script id="jr-tippen">window.JR_TIPP={css:"html{-webkit-tap-highlight-color:transparent}.result.jr-beruehrt{background:#F3E9DF}.who span.jr-beruehrt,.who b.jr-beruehrt,.hero h1.jr-beruehrt,.who-p.jr-beruehrt{color:var(--pop-d)!important}"};
 /* wie jr-farbe (mt-autowerkstatt_tipp2): Beruehrung antwortet nur mit Farbe, ein Foto waechst nur in seinem Rahmen, beim Scrollen geschieht nichts */
-/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+
 (function(){
   if(document.getElementById('keinblau'))return;
   var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}';document.head.appendChild(t);
